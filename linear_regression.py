@@ -41,6 +41,13 @@ def mse(y_true, y_pred):
     return squared_mean
 
 
+def gradients(x, y_true, y_pred):
+    error = y_pred - y_true
+    gradient_w = np.mean(2 * error * x) # 2 from the squaring in MSE, times error that gives you a hint of direction, times x since it weighs each house err by how much w influences that house
+    gradient_b = np.mean(2 * error) # no times x for bias
+
+    return gradient_w, gradient_b
+
 
 
 
